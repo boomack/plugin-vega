@@ -1,0 +1,27 @@
+{
+  "name": "boomack-plugin-vega",
+  "version": "0.1.0",
+  "description": "Boomack PlugIn for rendering Vega visualizations",
+  "main": "index.js",
+  "scripts": {
+    "update-vega": "node update-vega.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.mastersign.de/tk-software/boomack-plugin-vega.git"
+  },
+  "keywords": [
+    "boomack",
+    "plugin",
+    "vega"
+  ],
+  "author": "Tobias Kiertscher <dev@mastersign.de>",
+  "license": "MIT",
+  "dependencies": {
+    "uuid": "^3.4.0",
+    "yaml": "^1.7.2"
+  },
+  "devDependencies": {
+    "vega": "^5.9.1"
+  }
+}
