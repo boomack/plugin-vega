@@ -6,6 +6,10 @@
   "scripts": {
     "update-vega": "node update-vega.js"
   },
+  "files": [
+    "vendor",
+    "index.js"
+  ],
   "repository": {
     "type": "git",
     "url": "https://git.mastersign.de/tk-software/boomack-plugin-vega.git"

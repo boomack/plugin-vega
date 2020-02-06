@@ -7,21 +7,26 @@ const uuid = require('uuid/v4');
 function textTransformationVega (text, options, cb) {
 	var spec = yaml.parse(text);
 	var vegaOptions = options.vega || {};
-	var renderer = vegaOptions.renderer || 'canvas';
+	var renderer = vegaOptions.renderer || 'svg';
 	var hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
 	var eId = uuid();
 	var result = `<div id="${eId}">Loading Vega Visualization...</div>
-<script>
-(function () {
+<script>boomack.run(function () {
 	var spec = ${JSON.stringify(spec)};
-	var view = new vega.View(spec, {
-		container: "#${eId}",
-		renderer: "${renderer}",
-		hover: ${hover ? "true" : "false"},
-	});
-	view.run();
-})();
-</script>`;
+	var runtime, view;
+	try {
+		runtime = vega.parse(spec); // may throw an Error if parsing fails
+		view = new vega.View(runtime, {
+			logLevel: vega.Warn,
+			container: "#vega-view-${eId}",
+			renderer: "${renderer}",
+			hover: ${hover ? "true" : "false"},
+		});
+		view.run();
+	} catch (err) {
+		$('#vega-view-${eId}').replaceWith('<div class="ui error message">Loading Vega Visualization...<div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
+	}
+});</script>`;
 	cb(null, {
 		text: result,
 		requires: ['vega'],
