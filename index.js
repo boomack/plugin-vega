@@ -10,7 +10,7 @@ function textTransformationVega (text, options, cb) {
 	var renderer = vegaOptions.renderer || 'svg';
 	var hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
 	var eId = uuid();
-	var result = `<div id="${eId}">Loading Vega Visualization...</div>
+	var result = `<div id="vega-view-${eId}">Loading Vega Visualization...</div>
 <script>boomack.run(function () {
 	var spec = ${JSON.stringify(spec)};
 	var runtime, view;
