@@ -4,7 +4,7 @@ const path = require('path');
 const yaml = require('yaml');
 const uuid = require('uuid/v4');
 
-function textTransformationVega (text, options, cb) {
+function textTransformationVega (text, options) {
 	var spec = yaml.parse(text);
 	var vegaOptions = options.vega || {};
 	var renderer = vegaOptions.renderer || 'svg';
@@ -27,10 +27,10 @@ function textTransformationVega (text, options, cb) {
 		$('#vega-view-${eId}').replaceWith('<div class="ui error message">Loading Vega Visualization...<div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
 	}
 });</script>`;
-	cb(null, {
+	return {
 		text: result,
 		requires: ['vega'],
-	});
+	};
 }
 
 module.exports = {
