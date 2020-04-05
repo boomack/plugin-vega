@@ -15,7 +15,7 @@ function textTransformationVega (text, options) {
 	var spec = ${JSON.stringify(spec)};
 	var runtime, view;
 	try {
-		runtime = vega.parse(spec); // may throw an Error if parsing fails
+		runtime = vega.parse(boomack.replaceThemeProperties(spec), boomack.vegaConfig); // may throw an Error if parsing fails
 		view = new vega.View(runtime, {
 			logLevel: vega.Warn,
 			container: "#vega-view-${eId}",
@@ -44,6 +44,10 @@ module.exports = {
 				type: 'application/javascript',
 				path: path.join(__dirname, 'vendor', 'vega.min.js'),
 			},
+			{
+				type: 'application/javascript',
+				path: path.join(__dirname, 'vega-config.js'),
+			}
 		],
 	},
 };
