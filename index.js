@@ -15,56 +15,48 @@ function buildViewCode(eId, renderer, hover) {
 `;
 }
 
-function buildRunCode(eId, fit, reasureSize) {
+function buildRunCode(eId, fit, fitZoom) {
 	const fitWidth =
 		fit === true || fit === 'both' ||
 		fit === 'width' || fit === 'horizontal' || fit === 'horizontally';
 	const fitHeight =
 		fit === true ||	fit === 'both' ||
 		fit === 'height' ||	fit === 'vertical' || fit === 'vertically';
-	const widthExpr = 'size.width';
-	const heightExpr = 'size.height - 10';
+	const widthExpr = 's.width';
+	const heightExpr = 's.height - 10';
 	let code = '';
 	if (fitWidth || fitHeight) {
-		if (reasureSize) {
-			if (fitWidth) code += 'var lastWidth = 0;';
-			if (fitHeight) code += 'var lastHeight = 0;';
-		}
+		if (fitWidth) code += 'var lastWidth = 0;';
+		if (fitHeight) code += 'var lastHeight = 0;';
 		code += `boomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {`;
-		code += `console.log('RESIZE', size, zoomedSize);`
-		if (fitWidth) {
-			// code += `console.log('FIT WIDTH', size.width);`
-			code += `view.width(${widthExpr});`;
-		}
-		if (fitHeight) {
-			// code += `console.log('FIT HEIGHT', size.height - 8);`
-			code += `view.height(${heightExpr});`;
-		}
-		// code += 'view.resize();';
-		if (reasureSize) {
-			code += 'if (';
-			if (fitWidth) code += 'lastWidth != size.width';
-			if (fitWidth && fitHeight) code += ' && ';
-			if (fitHeight) code += 'lastHeight != size.height';
-			code += ') {';
-			code +=
-				'view.runAsync().then(function () {';
-			if (fitWidth) code +=
-					`view.width(${widthExpr});`;
-			if (fitHeight) code +=
-					`view.height(${heightExpr});`;
-			code +=
-					'view.run();' +
-				'});';
-			code +=
-				'} else {' +
-					'view.run();' +
-				'}';
-			if (fitWidth) code += 'lastWidth = size.width;';
-			if (fitHeight) code += 'lastHeight = size.height;';
+		if (fitZoom) {
+			code += 'var s = size;';
 		} else {
-			code += 'view.run();';
+			code += 'var s = zoomedSize;';
 		}
+		if (fitWidth) code += `view.width(${widthExpr});`;
+		if (fitHeight) code += `view.height(${heightExpr});`;
+
+		code += 'if (';
+		if (fitWidth) code += 'lastWidth != size.width';
+		if (fitWidth && fitHeight) code += ' || ';
+		if (fitHeight) code += 'lastHeight != size.height';
+		code += ') {';
+		code +=
+			'view.runAsync().then(function () {';
+		if (fitWidth) code +=
+				`view.width(${widthExpr});`;
+		if (fitHeight) code +=
+				`view.height(${heightExpr});`;
+		code +=
+				'view.run();' +
+			'});';
+		code +=
+			'} else {' +
+				'view.run();' +
+			'}';
+		if (fitWidth) code += 'lastWidth = size.width;';
+		if (fitHeight) code += 'lastHeight = size.height;';
 		code += '});';
 	} else {
 		code += 'view.run();';
@@ -76,11 +68,12 @@ function textTransformationVega (text, options) {
 	const spec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	const fit = vegaOptions.fit;
+	const fitZoom = vegaOptions.fitZoom;
 	const renderer = vegaOptions.renderer || 'svg';
 	const hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
 	const eId = uuid();
 	const viewCode = buildViewCode(eId, renderer, hover);
-	const runCode = buildRunCode(eId, fit, true);
+	const runCode = buildRunCode(eId, fit, fitZoom);
 	const result = `<div id="vega-view-${eId}">Loading Vega Visualization...</div>
 <script>boomack.run(function () {
 	var spec = ${JSON.stringify(spec)};
@@ -101,14 +94,15 @@ function textTransformationVega (text, options) {
 }
 
 function textTransformationVegaLite (text, options) {
-	var liteSpec = yaml.parse(text);
-	var vegaOptions = options.vega || {};
-	var fit = vegaOptions.fit;
-	var renderer = vegaOptions.renderer || 'svg';
-	var hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
-	var eId = uuid();
+	const liteSpec = yaml.parse(text);
+	const vegaOptions = options.vega || {};
+	const fit = vegaOptions.fit;
+	const fitZoom = vegaOptions.fitZoom;
+	const renderer = vegaOptions.renderer || 'svg';
+	const hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
+	const eId = uuid();
 	const viewCode = buildViewCode(eId, renderer, hover);
-	const runCode = buildRunCode(eId, fit, true);
+	const runCode = buildRunCode(eId, fit, fitZoom);
 	var result = `<div id="vega-view-${eId}">Loading Vega Lite Visualization...</div>
 <script>boomack.run(function () {
 	var liteSpec = ${JSON.stringify(liteSpec)};
