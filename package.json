@@ -8,7 +8,7 @@
   },
   "files": [
     "vendor",
-    "vega-theme.js",
+    "vega-config.js",
     "index.js"
   ],
   "repository": {
