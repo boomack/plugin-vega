@@ -49,8 +49,6 @@ boomack.vegaConfig = boomack.replaceThemeProperties({
 	},
 	mark: {
 		color: '${text-color}',
-		stroke: null,
-		fill: null,
 	},
 	text: {
 		color: '${code-color}',
