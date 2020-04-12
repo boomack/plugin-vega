@@ -22,8 +22,8 @@ function buildRunCode(eId, fit, fitZoom) {
 	const fitHeight =
 		fit === true ||	fit === 'both' ||
 		fit === 'height' ||	fit === 'vertical' || fit === 'vertically';
-	const widthExpr = 's.width';
-	const heightExpr = 's.height - 10';
+	const widthExpr = 's.width - 8';
+	const heightExpr = 's.height - 12';
 	let code = '';
 	if (fitWidth || fitHeight) {
 		if (fitWidth) code += 'var lastWidth = 0;';
