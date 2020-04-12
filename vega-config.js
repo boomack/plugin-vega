@@ -8,6 +8,8 @@ boomack.vegaConfig = boomack.replaceThemeProperties({
 		step: 25,
 	},
 	background: null,
+	group: {
+	},
 	axis: {
 		domainColor: '${black}',
 		tickColor: '${black}',
