@@ -84,7 +84,7 @@ function textTransformationVega (text, options) {
 		${viewCode}
 		${runCode}
 	} catch (err) {
-		$('#vega-view-${eId}').replaceWith('<div class="ui error message">Loading Vega Visualization...<div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
+		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
 	}
 });</script>`;
 	return {
