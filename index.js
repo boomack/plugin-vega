@@ -26,40 +26,40 @@ function buildRunCode(eId, fit, fitZoom) {
 	const heightExpr = 's.height - 12';
 	let code = '';
 	if (fitWidth || fitHeight) {
-		if (fitWidth) code += 'var lastWidth = 0;';
-		if (fitHeight) code += 'var lastHeight = 0;';
-		code += `boomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {`;
+		if (fitWidth) code += '\t\tvar lastWidth = 0;\n';
+		if (fitHeight) code += '\t\tvar lastHeight = 0;\n';
+		code += `\t\tboomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {\n`;
 		if (fitZoom) {
-			code += 'var s = size;';
+			code += '\t\t\tvar s = size;\n';
 		} else {
-			code += 'var s = zoomedSize;';
+			code += '\t\t\tvar s = zoomedSize;\n';
 		}
-		if (fitWidth) code += `view.width(${widthExpr});`;
-		if (fitHeight) code += `view.height(${heightExpr});`;
+		if (fitWidth) code += `\t\t\tview.width(${widthExpr});\n`;
+		if (fitHeight) code += `\t\t\tview.height(${heightExpr});\n`;
 
-		code += 'if (';
+		code += '\t\t\tif (';
 		if (fitWidth) code += 'lastWidth != size.width';
 		if (fitWidth && fitHeight) code += ' || ';
 		if (fitHeight) code += 'lastHeight != size.height';
-		code += ') {';
+		code += ') {\n';
 		code +=
-			'view.runAsync().then(function () {';
+			'\t\t\t\tview.runAsync().then(function () {\n';
 		if (fitWidth) code +=
-				`view.width(${widthExpr});`;
+				`\t\t\t\t\tview.width(${widthExpr});\n`;
 		if (fitHeight) code +=
-				`view.height(${heightExpr});`;
+				`\t\t\t\t\tview.height(${heightExpr});\n`;
 		code +=
-				'view.run();' +
-			'});';
+				'\t\t\t\t\tview.run();\n' +
+			'\t\t\t\t});\n';
 		code +=
-			'} else {' +
-				'view.run();' +
-			'}';
-		if (fitWidth) code += 'lastWidth = size.width;';
-		if (fitHeight) code += 'lastHeight = size.height;';
-		code += '});';
+			'\t\t\t} else {\n' +
+				'\t\t\t\tview.run();\n' +
+			'\t\t\t}\n';
+		if (fitWidth) code += '\t\t\tlastWidth = size.width;\n';
+		if (fitHeight) code += '\t\t\tlastHeight = size.height;\n';
+		code += '\t\t}, false);\n';
 	} else {
-		code += 'view.run();';
+		code += '\t\tview.run();\n';
 	}
 	return code;
 }
@@ -81,8 +81,8 @@ function textTransformationVega (text, options) {
 	var runtime, view;
 	try {
 		runtime = vega.parse(spec, boomack.vegaConfig);
-		${viewCode}
-		${runCode}
+${viewCode}
+${runCode}
 	} catch (err) {
 		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
 	}
@@ -110,8 +110,8 @@ function textTransformationVegaLite (text, options) {
 	try {
 		spec = vegaLite.compile(boomack.replaceThemeProperties(liteSpec), { config: boomack.vegaConfig }).spec;
 		runtime = vega.parse(spec);
-		${viewCode}
-		${runCode}
+${viewCode}
+${runCode}
 	} catch (err) {
 		viewDiv.replaceWith('<div class="ui error message">Loading Vega Visualization...<div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
 	}
