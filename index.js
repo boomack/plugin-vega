@@ -34,30 +34,24 @@ function buildRunCode(eId, fit, fitZoom) {
 		} else {
 			code += '\t\t\tvar s = zoomedSize;\n';
 		}
-		if (fitWidth) code += `\t\t\tview.width(${widthExpr});\n`;
-		if (fitHeight) code += `\t\t\tview.height(${heightExpr});\n`;
-
 		code += '\t\t\tif (';
 		if (fitWidth) code += 'lastWidth != size.width';
 		if (fitWidth && fitHeight) code += ' || ';
 		if (fitHeight) code += 'lastHeight != size.height';
 		code += ') {\n';
-		code +=
-			'\t\t\t\tview.runAsync().then(function () {\n';
-		if (fitWidth) code +=
-				`\t\t\t\t\tview.width(${widthExpr});\n`;
-		if (fitHeight) code +=
-				`\t\t\t\t\tview.height(${heightExpr});\n`;
-		code +=
-				'\t\t\t\t\tview.run();\n' +
-			'\t\t\t\t});\n';
-		code +=
-			'\t\t\t} else {\n' +
-				'\t\t\t\tview.run();\n' +
-			'\t\t\t}\n';
+		code += '\t\t\t\tview.runAsync().then(function () {\n';
+		if (fitWidth) code += `\t\t\t\t\tview.width(${widthExpr});\n`;
+		if (fitHeight) code += `\t\t\t\t\tview.height(${heightExpr});\n`;
+		code += '\t\t\t\t\tview.run();\n';
+		code += '\t\t\t\t});\n';
+		code += '\t\t\t} else {\n';
+		if (fitWidth) code += `\t\t\tview.width(${widthExpr});\n`;
+		if (fitHeight) code += `\t\t\tview.height(${heightExpr});\n`;
+		code += '\t\t\t\tview.run();\n';
+		code += '\t\t\t}\n';
 		if (fitWidth) code += '\t\t\tlastWidth = size.width;\n';
 		if (fitHeight) code += '\t\t\tlastHeight = size.height;\n';
-		code += '\t\t}, false);\n';
+		code += '\t\t}, true);\n';
 	} else {
 		code += '\t\tview.run();\n';
 	}
