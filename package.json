@@ -4,7 +4,7 @@
   "description": "Boomack PlugIn for rendering Vega visualizations",
   "main": "index.js",
   "scripts": {
-    "update-vega": "node update-vega.js"
+    "update-vega": "node update-client-resources.js"
   },
   "files": [
     "vendor",
