@@ -24,11 +24,11 @@
   "license": "MIT",
   "dependencies": {
     "uuid": "^3.4.0",
-    "yaml": "^1.8.2"
+    "yaml": "^1.10.0"
   },
   "devDependencies": {
-    "vega": "^5.10.0",
-    "vega-lite": "^4.9.0"
+    "vega": "^5.15.0",
+    "vega-lite": "^4.15.0"
   },
   "peerDependencies": {
     "boomack": "^0.5.4"
