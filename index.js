@@ -58,7 +58,7 @@ function buildRunCode(eId, fit, fitZoom) {
 	return code;
 }
 
-function textTransformationVega (text, options) {
+function textTransformationVega ({text, options}) {
 	const spec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	const fit = vegaOptions.fit;
@@ -87,7 +87,7 @@ ${runCode}
 	};
 }
 
-function textTransformationVegaLite (text, options) {
+function textTransformationVegaLite ({text, options}) {
 	const liteSpec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	const fit = vegaOptions.fit;
