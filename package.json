@@ -27,8 +27,8 @@
     "yaml": "^1.10.0"
   },
   "devDependencies": {
-    "vega": "^5.15.0",
-    "vega-lite": "^4.15.0"
+    "vega": "^5.19.1",
+    "vega-lite": "^4.17.0"
   },
   "peerDependencies": {
     "boomack": "^0.5.4"
