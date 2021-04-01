@@ -2,7 +2,7 @@
 
 const path = require('path');
 const yaml = require('yaml');
-const uuid = require('uuid/v4');
+const { v4: uuid } = require('uuid');
 
 function buildViewCode(eId, renderer, hover) {
 	return `
