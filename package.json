@@ -31,6 +31,6 @@
     "vega-lite": "^5.0.0"
   },
   "peerDependencies": {
-    "boomack": "^0.7.0"
+    "boomack": "<1.0.0"
   }
 }
