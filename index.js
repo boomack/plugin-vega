@@ -58,7 +58,7 @@ function buildRunCode(eId, fit, fitZoom) {
 	return code;
 }
 
-function textTransformationVega ({text, options}) {
+function textTransformationVega (text, {options}) {
 	const spec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	const fit = vegaOptions.fit;
@@ -87,7 +87,7 @@ ${runCode}
 	};
 }
 
-function textTransformationVegaLite ({text, options}) {
+function textTransformationVegaLite (text, {options}) {
 	const liteSpec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	const fit = vegaOptions.fit;
@@ -122,22 +122,13 @@ module.exports = {
 		'vega': textTransformationVega,
 		'vega-lite': textTransformationVegaLite,
 	},
-	clientResourceGroups: {
+	scripts: {
 		'vega': [
-			{
-				type: 'application/javascript',
-				path: path.join(__dirname, 'vendor', 'vega.min.js'),
-			},
-			{
-				type: 'application/javascript',
-				path: path.join(__dirname, 'vega-config.js'),
-			}
+			path.join(__dirname, 'vendor', 'vega.min.js'),
+			path.join(__dirname, 'vega-config.js'),
 		],
 		'vega-lite': [
-			{
-				type: 'application/javascript',
-				path: path.join(__dirname, 'vendor', 'vega-lite.min.js'),
-			}
+			path.join(__dirname, 'vendor', 'vega-lite.min.js'),
 		],
 	},
 };
