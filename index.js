@@ -131,4 +131,9 @@ module.exports = {
 			path.join(__dirname, 'vendor', 'vega-lite.min.js'),
 		],
 	},
+	styles: {
+		'vega': [
+			path.join(__dirname, 'vega-overrides.css'),
+		],
+	},
 };

@@ -1,0 +1,4 @@
+/* hide stroke with inline color #ddd of plot background */
+.slot-content svg.marks g.role-frame path.background {
+    stroke: none !important;
+}
