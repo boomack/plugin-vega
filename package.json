@@ -9,7 +9,8 @@
   "files": [
     "vendor",
     "vega-config.js",
-    "index.js"
+    "index.js",
+    "vega-overrides.css"
   ],
   "repository": {
     "type": "git",
