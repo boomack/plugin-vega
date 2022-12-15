@@ -4,60 +4,6 @@ const path = require('path');
 const yaml = require('yaml');
 const { v4: uuid } = require('uuid');
 
-function buildViewCode(eId, renderer, hover) {
-	return `
-		view = new vega.View(runtime, {
-			logLevel: vega.Warn,
-			container: "#vega-view-${eId}",
-			renderer: "${renderer}",
-			hover: ${hover ? "true" : "false"},
-		});
-`;
-}
-
-function buildRunCode(eId, fit, fitZoom) {
-	const fitWidth =
-		fit === true || fit === 'both' ||
-		fit === 'width' || fit === 'horizontal' || fit === 'horizontally';
-	const fitHeight =
-		fit === true ||	fit === 'both' ||
-		fit === 'height' ||	fit === 'vertical' || fit === 'vertically';
-	const widthExpr = 's.width - 8';
-	const heightExpr = 's.height - 12';
-	let code = '';
-	if (fitWidth || fitHeight) {
-		if (fitWidth) code += '\t\tvar lastWidth = 0;\n';
-		if (fitHeight) code += '\t\tvar lastHeight = 0;\n';
-		code += `\t\tboomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {\n`;
-		if (fitZoom) {
-			code += '\t\t\tvar s = size;\n';
-		} else {
-			code += '\t\t\tvar s = zoomedSize;\n';
-		}
-		code += '\t\t\tif (';
-		if (fitWidth) code += 'lastWidth != size.width';
-		if (fitWidth && fitHeight) code += ' || ';
-		if (fitHeight) code += 'lastHeight != size.height';
-		code += ') {\n';
-		code += '\t\t\t\tview.runAsync().then(function () {\n';
-		if (fitWidth) code += `\t\t\t\t\tview.width(${widthExpr});\n`;
-		if (fitHeight) code += `\t\t\t\t\tview.height(${heightExpr});\n`;
-		code += '\t\t\t\t\tview.run();\n';
-		code += '\t\t\t\t});\n';
-		code += '\t\t\t} else {\n';
-		if (fitWidth) code += `\t\t\tview.width(${widthExpr});\n`;
-		if (fitHeight) code += `\t\t\tview.height(${heightExpr});\n`;
-		code += '\t\t\t\tview.run();\n';
-		code += '\t\t\t}\n';
-		if (fitWidth) code += '\t\t\tlastWidth = size.width;\n';
-		if (fitHeight) code += '\t\t\tlastHeight = size.height;\n';
-		code += '\t\t}, true);\n';
-	} else {
-		code += '\t\tview.run();\n';
-	}
-	return code;
-}
-
 function buildVegaNoZoomFitCode(eId) {
 	let code = '';
 	code += `var vegaViewBox = document.getElementById('vega-view-${eId}');`;
