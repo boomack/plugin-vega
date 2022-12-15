@@ -13,6 +13,10 @@ const files = [
 	{
 		src: path.join(nodeModulesDir, 'vega-lite', 'build', 'vega-lite.min.js'),
 		trg: 'vega-lite.min.js',
+	},
+	{
+		src: path.join(nodeModulesDir, 'vega-embed', 'build', 'vega-embed.min.js'),
+		trg: 'vega-embed.min.js',
 	}
 ];
 
