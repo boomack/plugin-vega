@@ -94,3 +94,27 @@ boomack.vegaConfig = boomack.replaceThemeProperties({
 		],
 	}
 });
+
+$(function () {
+	var style = document.createElement('style');
+	var textNode = document.createTextNode(boomack.replaceThemeProperties(
+		'#vg-tooltip-element.vg-tooltip.boomack-theme {' +
+			'border: 1px solid ${grey};' +
+			'background: ${background};' +
+		'}' +
+		'#vg-tooltip-element.vg-tooltip.boomack-theme td.value {' +
+			'color: ${text-color};' +
+			'font-family: ${text-font-family};' +
+			'font-weight: ${text-font-weight};' +
+			'text-decoration: ${text-text-decoration};' +
+		'}' +
+		'#vg-tooltip-element.vg-tooltip.boomack-theme td.key {' +
+			'color: ${headline-color};' +
+			'font-family: ${headline-font-family};' +
+			'font-weight: ${headline-font-weight};' +
+			'text-decoration: ${headline-text-decoration};' +
+		'}'
+	));
+	style.appendChild(textNode);
+	document.getElementsByTagName('head')[0].appendChild(style);
+});

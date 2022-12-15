@@ -43,6 +43,7 @@ function textTransformationVega (text, {options}) {
 			config: boomack.vegaConfig,
 			renderer: '${renderer}',${paddingProp}
 			actions: false, hover: ${hover},
+			tooltip: { theme: 'boomack' },
 		}).then(function ({view, spec, vgSpec, finalize}) {
 			${zoomFitCode}
 		});
@@ -116,6 +117,7 @@ function textTransformationVegaLite (text, {options}) {
 			config: boomack.vegaConfig,
 			renderer: '${renderer}',${paddingProp}
 			actions: false, hover: ${hover},
+			tooltip: { theme: 'boomack' },
 		}).then(function ({view, spec, vgSpec, finalize}) {
 			${zoomFitCode}
 		});
