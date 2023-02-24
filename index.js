@@ -154,4 +154,20 @@ module.exports = {
 			path.join(__dirname, 'vega-overrides.css'),
 		],
 	},
+	init: {
+		types: {
+			'application/x-vega': {
+				text: true,
+				options: {
+					transformation: 'vega',
+				},
+			},
+			'application/x-vega-lite': {
+				text: true,
+				options: {
+					transformation: 'vega-lite',
+				},
+			},
+		},
+	},
 };

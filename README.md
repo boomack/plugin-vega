@@ -66,3 +66,10 @@ It is interpreted as a [Vega Lite specification](https://vega.github.io/vega-lit
     Boolean: Enables/disables hover event processing.  
     Object: Optional keys (`hoverSet`, `updateSet`) to specify
     which named encoding sets to invoke upon mouseover and mouseout.
+
+### Media Types
+
+The plug-in provides the following media types:
+
+- `application/x-vega`
+- `application/x-vega-lite`
