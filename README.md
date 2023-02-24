@@ -1,0 +1,68 @@
+# Boomack Plug-In Vega
+
+## Features
+
+PlugIn ID: **`vega`**
+
+### Text Transformation `vega`
+
+Generate HTML with a [Vega](https://vega.github.io/vega/) visualization.
+
+#### Input
+
+The input is expected to be valid JSON or YAML.
+It is interpreted as a [Vega specification](https://vega.github.io/vega/docs/) to render.
+
+#### Display Options
+
+- **`vega.padding`**  
+    Sets the view padding in pixels.
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_padding) for details.
+- **`vega.width`**  
+    Sets the view width in pixels.
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_width) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.height`**  
+    Sets the view height in pixels.
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_height) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.renderer`**  
+    The renderer to use for the view.
+    One of "canvas" (default) or "svg".
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_renderer) for details.
+- **`vega.hover`**  
+    A boolean or an object.
+    Enable [hover event processing](https://vega.github.io/vega/docs/api/view/#view_hover).
+    Hover event processing is enabled on Vega by default.  
+    Boolean: Enables/disables hover event processing.  
+    Object: Optional keys (`hoverSet`, `updateSet`) to specify
+    which named encoding sets to invoke upon mouseover and mouseout.
+
+### Text Transformation `vega-lite`
+
+Generate HTML with a [Vega Lite](https://vega.github.io/vega-lite/) visualization.
+
+#### Input
+
+The input is expected to be valid JSON or YAML.
+It is interpreted as a [Vega Lite specification](https://vega.github.io/vega-lite/docs/) to render.
+
+#### Display Options
+
+- **`vega.padding`**  
+    Sets the view padding in pixels.
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_padding) for details.
+- **`vega.zoomFit`**  
+    A switch to fit the visualization to the slot size.
+    Defaults to `true`.
+- **`vega.renderer`**  
+    The renderer to use for the view.
+    One of "canvas" (default) or "svg".
+    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_renderer) for details.
+- **`vega.hover`**  
+    A boolean or an object.
+    Enable [hover event processing](https://vega.github.io/vega/docs/api/view/#view_hover).
+    Hover event processing is enabled on Vega by default.  
+    Boolean: Enables/disables hover event processing.  
+    Object: Optional keys (`hoverSet`, `updateSet`) to specify
+    which named encoding sets to invoke upon mouseover and mouseout.
