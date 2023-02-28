@@ -1,7 +1,8 @@
-/* jshint esversion: 6 */
+/* jshint esversion: 8 */
 
 const path = require('path');
 const yaml = require('yaml');
+const _ = require('lodash');
 const { v4: uuid } = require('uuid');
 
 function buildVegaNoZoomFitCode(eId) {
@@ -12,10 +13,8 @@ function buildVegaNoZoomFitCode(eId) {
 	return code;
 }
 
-function textTransformationVega (text, {options}) {
+function buildVegaCode(spec, vegaOptions) {
 	const eId = uuid();
-	const spec = yaml.parse(text);
-	const vegaOptions = options.vega || {};
 	const padding = vegaOptions.padding;
 	const paddingProp = typeof padding === 'number' || typeof padding === 'object'
 		? ' padding: ' + JSON.stringify(padding) + ','
@@ -51,12 +50,30 @@ function textTransformationVega (text, {options}) {
 		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
 	}
 });</script>`;
+	return result;
+}
+
+function textTransformationVega (text, {options}) {
+	const spec = yaml.parse(text);
+	const vegaOptions = options.vega || {};
 	return {
-		text: result,
+		text: buildVegaCode(spec, vegaOptions),
 		requires: ['vega', 'vega-embed'],
 	};
 }
 
+function rendererVega(url, {options}) {
+	const vegaOptions = _.omit(_.get(options, 'vega') || {}, ['spec']);
+	const spec = _.get(options, ['vega', 'spec']);
+	const dataTemplates = _.filter(_.get(spec, ['data']), d => _.get(d, 'url') === null);
+	for (const dt of dataTemplates) {
+		dt.url = url;
+	}
+	return {
+		html: buildVegaCode(spec, vegaOptions),
+		requires: ['vega', 'vega-embed'],
+	};
+}
 
 function buildVegaLiteZoomFitCode(eId) {
 	return `boomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {
@@ -87,12 +104,8 @@ function buildVegaLiteNoZoomFitCode(eId, scale, align) {
 	return code;
 }
 
-function textTransformationVegaLite (text, {options}) {
+function buildVegaLiteCode(spec, vegaOptions, options) {
 	const eId = uuid();
-	const spec = yaml.parse(text);
-	if (typeof spec.width === 'undefined') spec.width = 'container';
-	if (typeof spec.height === 'undefined') spec.height = 'container';
-	const vegaOptions = options.vega || {};
 	const padding = vegaOptions.padding;
 	const paddingProp = typeof padding === 'number' || typeof padding === 'object'
 		? ' padding: ' + JSON.stringify(padding) + ','
@@ -125,8 +138,26 @@ function textTransformationVegaLite (text, {options}) {
 		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega-Lite specification</div><div class="content">' + err.message + '</div></div>');
 	}
 });</script>`;
-return {
-		text: result,
+	return result;
+}
+
+function textTransformationVegaLite (text, {options}) {
+	const spec = yaml.parse(text);
+	if (typeof spec.width === 'undefined') spec.width = 'container';
+	if (typeof spec.height === 'undefined') spec.height = 'container';
+	const vegaOptions = options.vega || {};
+	return {
+		text: buildVegaLiteCode(spec, vegaOptions, options),
+		requires: ['vega', 'vega-lite', 'vega-embed'],
+	};
+}
+
+function rendererVegaLite(url, {options}) {
+	const vegaOptions = _.omit(_.get(options, 'vega') || {}, ['spec']);
+	const spec = _.get(options, ['vega', 'spec']);
+	_.set(spec, ['data', 'url'], url);
+	return {
+		html: buildVegaLiteCode(spec, vegaOptions, options),
 		requires: ['vega', 'vega-lite', 'vega-embed'],
 	};
 }
@@ -136,6 +167,10 @@ module.exports = {
 	textTransformations: {
 		'vega': textTransformationVega,
 		'vega-lite': textTransformationVegaLite,
+	},
+	renderers: {
+		'vega': rendererVega,
+		'vega-lite': rendererVegaLite,
 	},
 	scripts: {
 		'vega': [
@@ -156,13 +191,13 @@ module.exports = {
 	},
 	init: {
 		types: {
-			'application/x-vega': {
+			'application/x-vega-spec': {
 				text: true,
 				options: {
 					transformation: 'vega',
 				},
 			},
-			'application/x-vega-lite': {
+			'application/x-vega-lite-spec': {
 				text: true,
 				options: {
 					transformation: 'vega-lite',
