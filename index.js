@@ -75,15 +75,37 @@ function rendererVega(url, {options}) {
 	};
 }
 
+const defaultDocumentHeight = 384;
+
 function buildVegaLiteZoomFitCode(eId) {
-	return `boomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {
+	return `
+	boomack.registerSlotResizeHandler('#vega-view-${eId}', function (size, zoomedSize) {
 		var vegaViewBox = document.getElementById('vega-view-${eId}');
 		var contentBox = vegaViewBox.closest('.slot-content');
 		var contentWrapper = contentBox.closest('.slot-content-wrapper');
 		contentBox.style.overflow = 'hidden';
 		contentWrapper.style.overflow = 'hidden';
-		vegaViewBox.style.width = Math.floor(zoomedSize.width) + 'px';
-		vegaViewBox.style.height = Math.floor(zoomedSize.height) + 'px';
+		var isDocumentLayout = document.getElementById('panel').querySelector('.layout').classList.contains('layout-document');
+		var width = Math.floor(zoomedSize.width);
+		var height = null;
+		if (isDocumentLayout) {
+			height = Math.floor(zoomedSize.width / size.width * spec.height);
+			contentBox.style.height = height + 'px';
+			var wrapperStyle = window.getComputedStyle(contentWrapper, null);
+			var paddingY =
+				Number.parseFloat(wrapperStyle.getPropertyValue('padding-left')) +
+				Number.parseFloat(wrapperStyle.getPropertyValue('padding-right'));
+			contentWrapper.style.height = (spec.height + paddingY) + 'px';
+		} else {
+			height = Math.floor(zoomedSize.height);
+		}
+		view._width = width;
+		view._viewWIdth = width;
+		vegaViewBox.style.width =  width + 'px';
+		view._height = height;
+		view._viewHeight = height;
+		vegaViewBox.style.height =  height + 'px';
+
 		// trigger resizing of Vega-Lite
 		window.dispatchEvent(new Event('resize'));
 	}, true);`;
@@ -123,8 +145,12 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 	const result = `<div id="vega-view-${eId}" class="vega-view">
 	Loading Vega Lite Visualization...
 </div><script>boomack.run(function () {
+	var isDocumentLayout = document.getElementById('panel').querySelector('.layout').classList.contains('layout-document');
 	var liteSpec = ${JSON.stringify(spec)};
 	liteSpec = boomack.replaceThemeProperties(liteSpec);
+	if (isDocumentLayout && (!liteSpec.height || liteSpec.height === 'container')) {
+		liteSpec.height = ${defaultDocumentHeight};
+	}
 	try {
 		vegaEmbed('#vega-view-${eId}', liteSpec, {
 			config: boomack.vegaConfig,
