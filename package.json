@@ -1,6 +1,6 @@
 {
   "name": "boomack-plugin-vega",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Boomack PlugIn for rendering Vega visualizations",
   "main": "index.js",
   "scripts": {
