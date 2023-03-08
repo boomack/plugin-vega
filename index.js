@@ -45,10 +45,9 @@ function buildVegaCode(spec, vegaOptions) {
 			tooltip: { theme: 'boomack' },
 		}).then(function ({view, spec, vgSpec, finalize}) {
 			${zoomFitCode}
+		}).catch(function (err) {
+			vegaView.outerHTML = '<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>';
 		});
-	} catch (err) {
-		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>');
-	}
 });</script>`;
 	return result;
 }
@@ -159,11 +158,11 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 			tooltip: { theme: 'boomack' },
 		}).then(function ({view, spec, vgSpec, finalize}) {
 			${zoomFitCode}
+		}).catch(function (err) {
+			vegaViewBox.outerHTML = '<div class="ui error message"><div class="header">Error in Vega-Lite specification</div><div class="content">' + err.message + '</div></div>';
 		});
-	} catch (err) {
-		$('#vega-view-${eId}').replaceWith('<div class="ui error message"><div class="header">Error in Vega-Lite specification</div><div class="content">' + err.message + '</div></div>');
-	}
-});</script>`;
+	});
+</script>`;
 	return result;
 }
 
