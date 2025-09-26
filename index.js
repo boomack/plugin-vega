@@ -31,23 +31,26 @@ function buildVegaCode(spec, vegaOptions) {
 	spec = boomack.replaceThemeProperties(spec);
 	var vegaView = document.getElementById('vega-view-${eId}');
 	var wrapper = $(vegaView.closest('.slot-content-wrapper'));
-	if (!spec.width) spec.width = wrapper.innerWidth() -
-		parseFloat(wrapper.css('padding-left')) -
-		parseFloat(wrapper.css('padding-right'));
-	if (!spec.height) spec.height = wrapper.innerHeight() -
-		parseFloat(wrapper.css('padding-top')) -
-		parseFloat(wrapper.css('padding-bottom')) - 8;
-	try {
-		vegaEmbed('#vega-view-${eId}', spec, {
-			config: boomack.vegaConfig,
-			renderer: '${renderer}',${paddingProp}
-			actions: false, hover: ${hover},
-			tooltip: { theme: 'boomack' },
-		}).then(function ({view, spec, vgSpec, finalize}) {
-			${zoomFitCode}
-		}).catch(function (err) {
-			vegaView.outerHTML = '<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>';
-		});
+	if (!spec.width) {
+		spec.width = wrapper.innerWidth() -
+			parseFloat(wrapper.css('padding-left')) -
+			parseFloat(wrapper.css('padding-right'));
+	}
+	if (!spec.height) {
+		spec.height = wrapper.innerHeight() -
+			parseFloat(wrapper.css('padding-top')) -
+			parseFloat(wrapper.css('padding-bottom')) - 8;
+	}
+	vegaEmbed('#vega-view-${eId}', spec, {
+		config: boomack.vegaConfig,
+		renderer: '${renderer}',${paddingProp}
+		actions: false, hover: ${hover},
+		tooltip: { theme: 'boomack' },
+	}).then(function ({view, spec, vgSpec, finalize}) {
+		${zoomFitCode}
+	}).catch(function (err) {
+		vegaView.outerHTML = '<div class="ui error message"><div class="header">Error in Vega specification</div><div class="content">' + err.message + '</div></div>';
+	});
 });</script>`;
 	return result;
 }
@@ -135,43 +138,41 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 	const hover = vegaOptions.hover === undefined ? true : !!vegaOptions.hover;
 	const result = `<div id="vega-view-${eId}" class="vega-view">
 	Loading Vega Lite Visualization...
-</div><script>
-	boomack.run(function () {
-		var isDocumentLayout = document.getElementById('panel').querySelector('.layout').classList.contains('layout-document');
-		var vegaViewBox = document.getElementById('vega-view-${eId}');
-		var contentWrapper = vegaViewBox.closest('.slot-content-wrapper');
-		var wrapperStyle = window.getComputedStyle(contentWrapper, null);
-		var paddingY =
-			Number.parseFloat(wrapperStyle.getPropertyValue('padding-left')) +
-			Number.parseFloat(wrapperStyle.getPropertyValue('padding-right'));
-		var liteSpec = ${JSON.stringify(spec)};
-		liteSpec = boomack.replaceThemeProperties(liteSpec);
-		if (isDocumentLayout && (!liteSpec.height || liteSpec.height === 'container')) {
-			var height = ${defaultDocumentHeight} + paddingY;
-			var slotBox = vegaViewBox.closest('.slot-content-box');
-			var slotBoxStyle = window.getComputedStyle(slotBox, null);
-			var minHeight = Number.parseFloat(slotBoxStyle.getPropertyValue('min-height'));
-			var exactHeight = slotBox.style.height ?
-				Number.parseFloat(slotBoxStyle.getPropertyValue('height')) :
-				Number.NaN;
-			var maxHeight = Number.parseFloat(wrapperStyle.getPropertyValue('max-height'));
-			if (Number.isFinite(exactHeight)) height = exactHeight;
-			if (Number.isFinite(minHeight)) height = Math.max(height, minHeight);
-			if (Number.isFinite(maxHeight)) height = Math.min(height, maxHeight);
-			liteSpec.height = height - paddingY;
-		}
-		vegaEmbed('#vega-view-${eId}', liteSpec, {
-			config: boomack.vegaConfig,
-			renderer: '${renderer}',${paddingProp}
-			actions: false, hover: ${hover},
-			tooltip: { theme: 'boomack' },
-		}).then(function ({view, spec, vgSpec, finalize}) {
-			${zoomFitCode}
-		}).catch(function (err) {
-			vegaViewBox.outerHTML = '<div class="ui error message"><div class="header">Error in Vega-Lite specification</div><div class="content">' + err.message + '</div></div>';
-		});
+</div><script>boomack.run(function () {
+	var isDocumentLayout = document.getElementById('panel').querySelector('.layout').classList.contains('layout-document');
+	var vegaViewBox = document.getElementById('vega-view-${eId}');
+	var contentWrapper = vegaViewBox.closest('.slot-content-wrapper');
+	var wrapperStyle = window.getComputedStyle(contentWrapper, null);
+	var paddingY =
+		Number.parseFloat(wrapperStyle.getPropertyValue('padding-left')) +
+		Number.parseFloat(wrapperStyle.getPropertyValue('padding-right'));
+	var liteSpec = ${JSON.stringify(spec)};
+	liteSpec = boomack.replaceThemeProperties(liteSpec);
+	if (isDocumentLayout && (!liteSpec.height || liteSpec.height === 'container')) {
+		var height = ${defaultDocumentHeight} + paddingY;
+		var slotBox = vegaViewBox.closest('.slot-content-box');
+		var slotBoxStyle = window.getComputedStyle(slotBox, null);
+		var minHeight = Number.parseFloat(slotBoxStyle.getPropertyValue('min-height'));
+		var exactHeight = slotBox.style.height ?
+			Number.parseFloat(slotBoxStyle.getPropertyValue('height')) :
+			Number.NaN;
+		var maxHeight = Number.parseFloat(wrapperStyle.getPropertyValue('max-height'));
+		if (Number.isFinite(exactHeight)) height = exactHeight;
+		if (Number.isFinite(minHeight)) height = Math.max(height, minHeight);
+		if (Number.isFinite(maxHeight)) height = Math.min(height, maxHeight);
+		liteSpec.height = height - paddingY;
+	}
+	vegaEmbed('#vega-view-${eId}', liteSpec, {
+		config: boomack.vegaConfig,
+		renderer: '${renderer}',${paddingProp}
+		actions: false, hover: ${hover},
+		tooltip: { theme: 'boomack' },
+	}).then(function ({view, spec, vgSpec, finalize}) {
+		${zoomFitCode}
+	}).catch(function (err) {
+		vegaViewBox.outerHTML = '<div class="ui error message"><div class="header">Error in Vega-Lite specification</div><div class="content">' + err.message + '</div></div>';
 	});
-</script>`;
+});</script>`;
 	return result;
 }
 
