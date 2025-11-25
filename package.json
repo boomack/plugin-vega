@@ -24,8 +24,8 @@
   "author": "Tobias Kiertscher <dev@mastersign.de>",
   "license": "MIT",
   "dependencies": {
-    "uuid": "8.3.2",
-    "yaml": "1.10.2",
+    "uuid": "13.0.0",
+    "yaml": "2.8.1",
     "lodash": "*"
   },
   "devDependencies": {
