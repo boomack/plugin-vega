@@ -109,15 +109,15 @@ function buildVegaLiteZoomFitCode(eId) {
 function buildVegaLiteNoZoomFitCode(eId, scale, align) {
 	let code = '';
 	code += `var vegaViewBox = document.getElementById('vega-view-${eId}');`;
-	code += `var contentBox = vegaViewBox.closest('.slot-content');`;
-	code += `var contentWrapper = contentBox.closest('.slot-content-wrapper');`;
+	code += `\nvar contentBox = vegaViewBox.closest('.slot-content');`;
+	code += `\nvar contentWrapper = contentBox.closest('.slot-content-wrapper');`;
 	if (!scale) {
-		code += `contentBox.style.width = '100%';`;
-		code += `contentBox.style.height = '100%';`;
+		code += `\ncontentBox.style.width = '100%';`;
+		code += `\ncontentBox.style.height = '100%';`;
 	}
-	code += `contentWrapper.style.overflow = 'auto';`;
+	code += `\ncontentWrapper.style.overflow = 'auto';`;
 	// trigger resizing of Vega-Lite
-	code += `window.dispatchEvent(new Event('resize'));`;
+	code += `\nwindow.dispatchEvent(new Event('resize'));`;
 	return code;
 }
 
@@ -141,7 +141,9 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 	Loading Vega Lite Visualization...
 </div><script>boomack.run(function () {
     var panel = document.getElementById('panel')
-	var isDocumentLayout = panel ? panel.querySelector('.layout').classList.contains('layout-document') : false;
+	var isDocumentLayout = panel ?
+		panel.querySelector('.layout').classList.contains('layout-document') :
+		false;
 	var vegaViewBox = document.getElementById('vega-view-${eId}');
 	var contentWrapper = vegaViewBox.closest('.slot-content-wrapper');
 	var wrapperStyle = window.getComputedStyle(contentWrapper, null);
