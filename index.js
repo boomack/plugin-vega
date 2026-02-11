@@ -86,9 +86,9 @@ function buildVegaLiteZoomFitCode(eId) {
 		var vegaViewBox = document.getElementById('vega-view-${eId}');
 		var contentBox = vegaViewBox.closest('.slot-content');
 		var contentWrapper = contentBox.closest('.slot-content-wrapper');
-		contentBox.style.overflow = 'hidden';
 		contentWrapper.style.overflow = 'hidden';
 		var width = Math.floor(zoomedSize.width);
+		contentBox.style.width = width + 'px';
 		var height = null;
 		if (isDocumentLayout) {
 			height = Math.floor(zoomedSize.width / size.width * spec.height);
@@ -98,7 +98,7 @@ function buildVegaLiteZoomFitCode(eId) {
 			height = Math.floor(zoomedSize.height);
 		}
 		view._width = view._viewWidth = width;
-		vegaViewBox.style.width =  width + 'px';
+		vegaViewBox.style.width = width + 'px';
 		view._height = view._viewHeight = height;
 		vegaViewBox.style.height =  height + 'px';
 		// trigger resizing of Vega-Lite
