@@ -30,7 +30,7 @@ function buildVegaCode(spec, vegaOptions) {
 	var spec = ${JSON.stringify(spec)};
 	spec = boomack.replaceThemeProperties(spec);
 	var vegaView = document.getElementById('vega-view-${eId}');
-	var background = $(vegaView.closest('.slot-background));
+	var background = $(vegaView.closest('.slot-background'));
 	var wrapper = $(vegaView.closest('.slot-content-wrapper'));
 	if (!spec.width) {
 		spec.width = background.innerWidth() -
