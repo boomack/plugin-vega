@@ -140,7 +140,8 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 	const result = `<div id="vega-view-${eId}" class="vega-view">
 	Loading Vega Lite Visualization...
 </div><script>boomack.run(function () {
-	var isDocumentLayout = document.getElementById('panel').querySelector('.layout').classList.contains('layout-document');
+    var panel = document.getElementById('panel')
+	var isDocumentLayout = panel ? panel.querySelector('.layout').classList.contains('layout-document') : false;
 	var vegaViewBox = document.getElementById('vega-view-${eId}');
 	var contentWrapper = vegaViewBox.closest('.slot-content-wrapper');
 	var wrapperStyle = window.getComputedStyle(contentWrapper, null);
