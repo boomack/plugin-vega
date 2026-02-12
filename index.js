@@ -12,7 +12,6 @@ function buildVegaNoZoomFitCode(eId, fit, fitWidth, fitHeight) {
 	code += `\ncontentWrapper.style.overflow = 'auto';`;
 	if (fit) {
 		code += `\nboomack.registerSlotResizeHandler('#vega-view-${eId}', (size, zoomedSize) => {`;
-		// code += `\n	console.log(size.width, size.height);`;
 		if (fitWidth) {
 			code += `\n	view.signal('width', size.width);`;
 		}
@@ -43,7 +42,6 @@ function buildVegaCode(spec, vegaOptions, options) {
 	const fitWidth = vegaOptions.fit === true || spec.width === 'container' || !spec.width;
 	const fitHeight = vegaOptions.fit === true || spec.height === 'container' || !spec.height;
 	const fit = allowFit || fitWidth || fitHeight;
-	console.log(fit, fitWidth, fitHeight, spec.width, spec.height);
 	let preFitCode = '';
 	if (fit) {
 		if (fitWidth) {
@@ -72,7 +70,6 @@ function buildVegaCode(spec, vegaOptions, options) {
 	var paddingRight = parseFloat(wrapperStyle['padding-right']);
 	var paddingBottom = parseFloat(wrapperStyle['padding-bottom']);
 ${preFitCode}
-	console.log(spec.width, spec.height);
 	vegaEmbed('#vega-view-${eId}', spec, {
 		config: boomack.vegaConfig,
 		renderer: '${renderer}',${paddingProp}
