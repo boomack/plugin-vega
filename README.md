@@ -42,6 +42,9 @@ It is interpreted as a [Vega specification](https://vega.github.io/vega/docs/) t
     Sets the view height in pixels.
     See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_height) for details.
     Note that Vega-Lite overrides this option.
+- **`vega.fit`**  
+    A switch to fit the visualization to the slot size even if a specific size is given in the spec.
+    Defaults to `false`.
 - **`vega.renderer`**  
     The renderer to use for the view.
     One of "canvas" (default) or "svg".
@@ -67,9 +70,20 @@ It is interpreted as a [Vega Lite specification](https://vega.github.io/vega-lit
 
 - **`vega.padding`**  
     Sets the view padding in pixels.
-    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_padding) for details.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/spec.html#top-level) for details.
+- **`vega.width`**  
+    Sets the view width in pixels.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/size.html) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.height`**  
+    Sets the view height in pixels.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/size.html) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.fit`**  
+    A switch to fit the visualization to the slot size even if a specific size is given in the spec.
+    Defaults to `false`.
 - **`vega.zoomFit`**  
-    A switch to fit the visualization to the slot size.
+    A switch to fit the visualization to the slot size even when zooming the slot.
     Defaults to `true`.
 - **`vega.renderer`**  
     The renderer to use for the view.
@@ -108,6 +122,9 @@ The data format must be specified in the Vega specification in `data.[*].format.
     Sets the view height in pixels.
     See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_height) for details.
     Note that Vega-Lite overrides this option.
+- **`vega.fit`**  
+    A switch to fit the visualization to the slot size even if a specific size is given in the spec.
+    Defaults to `false`.
 - **`vega.renderer`**  
     The renderer to use for the view.
     One of "canvas" (default) or "svg".
@@ -140,9 +157,20 @@ The data format must be specified in the Vega Lite specification in `data.format
 
 - **`vega.padding`**  
     Sets the view padding in pixels.
-    See [Vega docs](https://vega.github.io/vega/docs/api/view/#view_padding) for details.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/spec.html#top-level) for details.
+- **`vega.width`**  
+    Sets the view width in pixels.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/size.html) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.height`**  
+    Sets the view height in pixels.
+    See [Vega-Lite docs](https://vega.github.io/vega-lite/docs/size.html) for details.
+    Note that Vega-Lite overrides this option.
+- **`vega.fit`**  
+    A switch to fit the visualization to the slot size even if a specific size is given in the spec.
+    Defaults to `false`.
 - **`vega.zoomFit`**  
-    A switch to fit the visualization to the slot size.
+    A switch to fit the visualization to the slot size even when zooming the slot.
     Defaults to `true`.
 - **`vega.renderer`**  
     The renderer to use for the view.
