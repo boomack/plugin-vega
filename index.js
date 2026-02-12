@@ -5,23 +5,57 @@ const yaml = require('yaml');
 const _ = require('lodash');
 const { v4: uuid } = require('uuid');
 
-function buildVegaNoZoomFitCode(eId) {
+function buildVegaNoZoomFitCode(eId, fit, fitWidth, fitHeight) {
 	let code = '';
 	code += `var vegaViewBox = document.getElementById('vega-view-${eId}');`;
-	code += `var contentWrapper = vegaViewBox.closest('.slot-content-wrapper');`;
-	code += `contentWrapper.style.overflow = 'auto';`;
+	code += `\nvar contentWrapper = vegaViewBox.closest('.slot-content-wrapper');`;
+	code += `\ncontentWrapper.style.overflow = 'auto';`;
+	if (fit) {
+		code += `\nboomack.registerSlotResizeHandler('#vega-view-${eId}', (size, zoomedSize) => {`;
+		// code += `\n	console.log(size.width, size.height);`;
+		if (fitWidth) {
+			code += `\n	view.signal('width', size.width);`;
+		}
+		if (fitHeight) {
+			code += `\n	view.signal('height', size.height - 20);`;
+		}
+		code += `\n	view.resize();`;
+		code += `\n	view.runAsync();`;
+		code += `\n});`;
+	}
+	code += `\n`;
 	return code;
 }
 
-function buildVegaCode(spec, vegaOptions) {
+function buildVegaCode(spec, vegaOptions, options) {
 	const eId = uuid();
 	const padding = vegaOptions.padding;
 	const paddingProp = typeof padding === 'number' || typeof padding === 'object'
 		? ' padding: ' + JSON.stringify(padding) + ','
 		: ''
-	if (typeof vegaOptions.width === 'number') spec.width = vegaOptions.width;
-	if (typeof vegaOptions.height === 'number') spec.height = vegaOptions.height;
-	const zoomFitCode = buildVegaNoZoomFitCode(eId);
+	if (typeof vegaOptions.width === 'number' || vegaOptions.width === 'container') {
+		spec.width = vegaOptions.width;
+	}
+	if (typeof vegaOptions.height === 'number' || vegaOptions.height === 'container') {
+		spec.height = vegaOptions.height;
+	}
+	const allowFit = vegaOptions.fit !== false;
+	const fitWidth = vegaOptions.fit === true || spec.width === 'container' || !spec.width;
+	const fitHeight = vegaOptions.fit === true || spec.height === 'container' || !spec.height;
+	const fit = allowFit || fitWidth || fitHeight;
+	console.log(fit, fitWidth, fitHeight, spec.width, spec.height);
+	let preFitCode = '';
+	if (fit) {
+		if (fitWidth) {
+			preFitCode += `	spec.width = contentBox.offsetWidth - paddingLeft - paddingRight;\n`;
+		}
+		if (fitHeight) {
+			preFitCode += `	spec.height = contentBox.offsetHeight - paddingTop - paddingBottom - 20;\n`;
+		}
+	}
+	// const noScale = !options.scale || options.scale === 'none';
+	// const zoomFit = fit && noScale && vegaOptions.zoomFit !== false;
+	const zoomFitCode = buildVegaNoZoomFitCode(eId, fit, fitWidth, fitHeight);
 	const renderer = vegaOptions.renderer || 'svg';
 	const hover = vegaOptions.hover === undefined ? true : vegaOptions.hover;
 	const result = `<div id="vega-view-${eId}" class="vega-view">
@@ -30,18 +64,15 @@ function buildVegaCode(spec, vegaOptions) {
 	var spec = ${JSON.stringify(spec)};
 	spec = boomack.replaceThemeProperties(spec);
 	var vegaView = document.getElementById('vega-view-${eId}');
-	var background = $(vegaView.closest('.slot-background'));
-	var wrapper = $(vegaView.closest('.slot-content-wrapper'));
-	if (!spec.width) {
-		spec.width = background.innerWidth() -
-			parseFloat(wrapper.css('padding-left')) -
-			parseFloat(wrapper.css('padding-right'));
-	}
-	if (!spec.height) {
-		spec.height = background.innerHeight() -
-			parseFloat(wrapper.css('padding-top')) -
-			parseFloat(wrapper.css('padding-bottom')) - 8;
-	}
+	var contentBox = vegaView.closest('.slot-content-box');
+	var wrapper = vegaView.closest('.slot-content-wrapper');
+	var wrapperStyle = window.getComputedStyle(wrapper);
+	var paddingLeft = parseFloat(wrapperStyle['padding-left']);
+	var paddingTop = parseFloat(wrapperStyle['padding-top']);
+	var paddingRight = parseFloat(wrapperStyle['padding-right']);
+	var paddingBottom = parseFloat(wrapperStyle['padding-bottom']);
+${preFitCode}
+	console.log(spec.width, spec.height);
 	vegaEmbed('#vega-view-${eId}', spec, {
 		config: boomack.vegaConfig,
 		renderer: '${renderer}',${paddingProp}
@@ -60,7 +91,7 @@ function textTransformationVega (text, {options}) {
 	const spec = yaml.parse(text);
 	const vegaOptions = options.vega || {};
 	return {
-		text: buildVegaCode(spec, vegaOptions),
+		text: buildVegaCode(spec, vegaOptions, options),
 		requires: ['vega', 'vega-embed'],
 	};
 }
@@ -73,7 +104,7 @@ function rendererVega(url, {options}) {
 		dt.url = url;
 	}
 	return {
-		html: buildVegaCode(spec, vegaOptions),
+		html: buildVegaCode(spec, vegaOptions, options),
 		requires: ['vega', 'vega-embed'],
 	};
 }
