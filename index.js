@@ -234,12 +234,14 @@ module.exports = {
 				text: true,
 				options: {
 					transformation: 'vega',
+					align: 'top left',
 				},
 			},
 			'application/x-vega-lite-spec': {
 				text: true,
 				options: {
 					transformation: 'vega-lite',
+					align: 'top left',
 				},
 			},
 		},
