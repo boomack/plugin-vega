@@ -106,12 +106,12 @@ function buildVegaLiteZoomFitCode(eId) {
 	}, true);`;
 }
 
-function buildVegaLiteNoZoomFitCode(eId, scale, align) {
+function buildVegaLiteNoZoomFitCode(eId, noScale, fit) {
 	let code = '';
 	code += `var vegaViewBox = document.getElementById('vega-view-${eId}');`;
 	code += `\nvar contentBox = vegaViewBox.closest('.slot-content');`;
 	code += `\nvar contentWrapper = contentBox.closest('.slot-content-wrapper');`;
-	if (!scale) {
+	if (noScale && fit) {
 		code += `\ncontentBox.style.width = '100%';`;
 		code += `\ncontentBox.style.height = '100%';`;
 	}
@@ -129,12 +129,15 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 		: ''
 	if (typeof vegaOptions.width === 'number') spec.width = vegaOptions.width;
 	if (typeof vegaOptions.height === 'number') spec.height = vegaOptions.height;
-	const zoomFit = (!options.scale || options.scale === 'none')
-		&& vegaOptions.zoomFit !== false
-		&& (spec.width === 'container' || spec.height === 'container');
+	const allowFit = vegaOptions.fit !== false;
+	const fitWidth = vegaOptions.fit === true || spec.width === 'container' || !spec.width;
+	const fitHeight = vegaOptions.fit === true || spec.height === 'container' || !spec.height;
+	const fit = allowFit || fitWidth || fitHeight;
+	const noScale = !options.scale || options.scale === 'none';
+	const zoomFit = fit && noScale && vegaOptions.zoomFit !== false;
 	const zoomFitCode = zoomFit
 		? buildVegaLiteZoomFitCode(eId)
-		: buildVegaLiteNoZoomFitCode(eId, options.scale, options.align);
+		: buildVegaLiteNoZoomFitCode(eId, noScale, fit);
 	const renderer = vegaOptions.renderer || 'svg';
 	const hover = vegaOptions.hover === undefined ? true : !!vegaOptions.hover;
 	const result = `<div id="vega-view-${eId}" class="vega-view">
@@ -180,11 +183,19 @@ function buildVegaLiteCode(spec, vegaOptions, options) {
 	return result;
 }
 
+function adaptSpec(spec, vegaOptions) {
+	if (spec.width === undefined || spec.width === null || vegaOptions.fit)  {
+		spec.width = 'container';
+	}
+	if (spec.height === undefined || spec.height === null || vegaOptions.fit) {
+		spec.height = 'container';
+	}
+}
+
 function textTransformationVegaLite (text, {options}) {
 	const spec = yaml.parse(text);
-	if (typeof spec.width === 'undefined') spec.width = 'container';
-	if (typeof spec.height === 'undefined') spec.height = 'container';
 	const vegaOptions = options.vega || {};
+	adaptSpec(spec, vegaOptions);
 	return {
 		text: buildVegaLiteCode(spec, vegaOptions, options),
 		requires: ['vega', 'vega-lite', 'vega-embed'],
@@ -194,6 +205,7 @@ function textTransformationVegaLite (text, {options}) {
 function rendererVegaLite(url, {options}) {
 	const vegaOptions = _.omit(_.get(options, 'vega') || {}, ['spec']);
 	const spec = _.get(options, ['vega', 'spec']);
+	adaptSpec(spec, vegaOptions);
 	_.set(spec, ['data', 'url'], url);
 	return {
 		html: buildVegaLiteCode(spec, vegaOptions, options),
